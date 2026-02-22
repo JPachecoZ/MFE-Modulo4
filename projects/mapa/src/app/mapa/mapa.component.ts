@@ -1,4 +1,5 @@
 import { Component, NgZone, OnInit, OnDestroy } from '@angular/core';
+import { getEventBus } from '../shared/event-bus';
 
 interface TaxiUnit {
   id: number;
@@ -30,21 +31,20 @@ export class MapaComponent implements OnInit, OnDestroy {
 
   filterStatus = 'todos';
 
-  private filterHandler = (e: Event) => {
-    const detail = (e as CustomEvent).detail;
+  private onFilterChange = (data: { status: string }) => {
     this.zone.run(() => {
-      this.filterStatus = detail.status;
+      this.filterStatus = data.status;
     });
   };
 
   constructor(private zone: NgZone) {}
 
   ngOnInit(): void {
-    window.addEventListener('fleet:filter-change', this.filterHandler);
+    getEventBus().on('fleet:filter-change', this.onFilterChange);
   }
 
   ngOnDestroy(): void {
-    window.removeEventListener('fleet:filter-change', this.filterHandler);
+    getEventBus().off('fleet:filter-change', this.onFilterChange);
   }
 
   get filteredUnits(): TaxiUnit[] {

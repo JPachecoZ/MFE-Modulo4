@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
+import { getEventBus } from './shared/event-bus';
 
 @Component({
   selector: 'app-root',
@@ -14,8 +15,6 @@ export class AppComponent {
 
   onFilterChange(value: string): void {
     this.selectedFilter = value;
-    window.dispatchEvent(new CustomEvent('fleet:filter-change', {
-      detail: { status: value }
-    }));
+    getEventBus().emit('fleet:filter-change', { status: value });
   }
 }
