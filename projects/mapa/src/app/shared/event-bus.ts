@@ -17,6 +17,8 @@ class EventBus {
   }
 
   emit<K extends keyof MfeEventMap>(event: K, data: MfeEventMap[K]): void {
+    // SEGURIDAD: En produccion, validar la estructura del payload antes de emitir.
+    // Ejemplo: verificar que 'status' sea un valor permitido, que 'token' sea string, etc.
     this.listeners.get(event)?.forEach(fn => fn(data));
   }
 }
