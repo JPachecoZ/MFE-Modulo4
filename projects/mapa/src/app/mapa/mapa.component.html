@@ -2,7 +2,7 @@
   <h2 class="mapa-title">Mapa de Unidades — Lima</h2>
 
   <div class="mapa-grid">
-    @for (unit of units; track unit.id) {
+    @for (unit of filteredUnits; track unit.id) {
       <div class="mapa-card">
         <div class="mapa-card-header">
           <span class="mapa-driver">{{ unit.driver }}</span>
