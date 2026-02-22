@@ -31,7 +31,11 @@
           }
           <p class="mapa-coords">{{ unit.lat }}, {{ unit.lng }}</p>
         </div>
+
+        <button class="mapa-btn-detail" (click)="navigateTo('/mapa/unit/' + unit.id)">Ver Detalle</button>
       </div>
     }
   </div>
+
+  <button class="mapa-btn-back" (click)="navigateTo('/')">Volver al Home</button>
 </div>

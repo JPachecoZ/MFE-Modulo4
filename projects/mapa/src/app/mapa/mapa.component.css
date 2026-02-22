@@ -102,3 +102,39 @@
 .mapa-btn-action:hover {
   opacity: 0.9;
 }
+
+.mapa-btn-detail {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  padding: 6px 12px;
+  background: var(--color-primary, #DD0031);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.mapa-btn-detail:hover {
+  opacity: 0.9;
+}
+
+.mapa-btn-back {
+  display: inline-block;
+  margin-top: var(--spacing-lg, 24px);
+  padding: var(--spacing-sm, 8px) var(--spacing-md, 16px);
+  background: transparent;
+  color: var(--color-text-muted, #666);
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.mapa-btn-back:hover {
+  background: #f0f0f0;
+}

@@ -1,0 +1,29 @@
+@if (unit) {
+  <div class="mapa-detail">
+    <h2 class="mapa-detail-title">{{ unit.driver }}</h2>
+
+    <div class="mapa-detail-info">
+      <div class="mapa-detail-row">
+        <span class="mapa-detail-label">Placa</span>
+        <span>{{ unit.plate }}</span>
+      </div>
+      <div class="mapa-detail-row">
+        <span class="mapa-detail-label">Estado</span>
+        <span>{{ getStatusLabel(unit.status) }}</span>
+      </div>
+      <div class="mapa-detail-row">
+        <span class="mapa-detail-label">Coordenadas</span>
+        <span class="mapa-coords">{{ unit.lat }}, {{ unit.lng }}</span>
+      </div>
+    </div>
+
+    <div class="mapa-detail-actions">
+      <button class="mapa-btn-back" (click)="navigateTo('/mapa')">Volver</button>
+    </div>
+  </div>
+} @else {
+  <div class="mapa-detail">
+    <p>Unidad no encontrada.</p>
+    <button class="mapa-btn-back" (click)="navigateTo('/mapa')">Volver</button>
+  </div>
+}
