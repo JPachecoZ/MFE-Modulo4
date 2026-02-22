@@ -2,16 +2,6 @@
   <h1 class="home-title">Sistema de Monitoreo de Flota</h1>
   <p class="home-subtitle">Seleccione una opcion del menu</p>
 
-  <div class="home-filter">
-    <label for="filter-status">Filtrar unidades:</label>
-    <select id="filter-status" [value]="selectedFilter" (change)="onFilterChange($any($event.target).value)">
-      <option value="todos">Todos</option>
-      <option value="activo">Activo</option>
-      <option value="en_servicio">En Servicio</option>
-      <option value="inactivo">Inactivo</option>
-    </select>
-  </div>
-
   <div class="home-cards">
     <a routerLink="/mapa" class="home-card">
       <span class="home-card-icon">&#x1F5FA;</span>

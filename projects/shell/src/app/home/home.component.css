@@ -16,29 +16,6 @@
   margin-bottom: 40px;
 }
 
-.home-filter {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  margin-bottom: 32px;
-}
-
-.home-filter label {
-  font-weight: 500;
-  color: var(--color-text, #1a1a2e);
-}
-
-.home-filter select {
-  padding: 8px 12px;
-  border: 1px solid #ddd;
-  border-radius: 6px;
-  font-size: 0.95rem;
-  background: #fff;
-  color: var(--color-text, #1a1a2e);
-  cursor: pointer;
-}
-
 .home-cards {
   display: grid;
   grid-template-columns: repeat(2, 1fr);

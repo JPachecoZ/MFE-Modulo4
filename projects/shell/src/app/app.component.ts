@@ -10,4 +10,12 @@ import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
 })
 export class AppComponent {
   title = 'shell';
+  selectedFilter = 'todos';
+
+  onFilterChange(value: string): void {
+    this.selectedFilter = value;
+    window.dispatchEvent(new CustomEvent('fleet:filter-change', {
+      detail: { status: value }
+    }));
+  }
 }

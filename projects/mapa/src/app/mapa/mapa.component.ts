@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, NgZone, OnInit, OnDestroy } from '@angular/core';
 
 interface TaxiUnit {
   id: number;
@@ -15,7 +15,7 @@ interface TaxiUnit {
   templateUrl: './mapa.component.html',
   styleUrl: './mapa.component.css'
 })
-export class MapaComponent implements OnInit {
+export class MapaComponent implements OnInit, OnDestroy {
 
   units: TaxiUnit[] = [
     { id: 1, driver: 'Carlos Huaman',   plate: 'ABC-123', status: 'activo',      lat: -12.0464, lng: -77.0428 },
@@ -30,8 +30,21 @@ export class MapaComponent implements OnInit {
 
   filterStatus = 'todos';
 
+  private filterHandler = (e: Event) => {
+    const detail = (e as CustomEvent).detail;
+    this.zone.run(() => {
+      this.filterStatus = detail.status;
+    });
+  };
+
+  constructor(private zone: NgZone) {}
+
   ngOnInit(): void {
-    this.filterStatus = localStorage.getItem('mfe:filter-status') || 'todos';
+    window.addEventListener('fleet:filter-change', this.filterHandler);
+  }
+
+  ngOnDestroy(): void {
+    window.removeEventListener('fleet:filter-change', this.filterHandler);
   }
 
   get filteredUnits(): TaxiUnit[] {
