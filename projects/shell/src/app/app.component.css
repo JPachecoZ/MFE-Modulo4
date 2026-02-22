@@ -1,0 +1,57 @@
+.shell-layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.shell-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--spacing-lg);
+  height: 56px;
+  background: var(--color-text);
+  color: #fff;
+}
+
+.shell-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.shell-logo {
+  font-size: 1.5rem;
+}
+
+.shell-nav {
+  display: flex;
+  gap: 4px;
+}
+
+.shell-nav a {
+  color: #ccc;
+  text-decoration: none;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: 6px;
+  font-weight: 500;
+  transition: background 0.2s, color 0.2s;
+}
+
+.shell-nav a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.shell-nav a.active {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.shell-content {
+  flex: 1;
+  padding: var(--spacing-lg);
+  background: var(--color-bg);
+}
