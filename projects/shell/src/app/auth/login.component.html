@@ -1,0 +1,25 @@
+<div class="login-container">
+  <div class="login-card">
+    <h2 class="login-title">Iniciar Sesion</h2>
+
+    <form (ngSubmit)="onSubmit()" class="login-form">
+      <div class="login-field">
+        <label for="username">Usuario</label>
+        <input id="username" type="text" [(ngModel)]="username" name="username" placeholder="admin o driver" />
+      </div>
+
+      <div class="login-field">
+        <label for="password">Contrasena</label>
+        <input id="password" type="password" [(ngModel)]="password" name="password" placeholder="cualquier valor" />
+      </div>
+
+      @if (error) {
+        <p class="login-error">{{ error }}</p>
+      }
+
+      <button type="submit" class="login-btn">Entrar</button>
+    </form>
+
+    <p class="login-hint">Usuarios: <strong>admin</strong> / <strong>driver</strong> (cualquier contrasena)</p>
+  </div>
+</div>

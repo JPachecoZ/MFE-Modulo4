@@ -17,6 +17,13 @@
         <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
         <a routerLink="/mapa" routerLinkActive="active">Mapa</a>
       </nav>
+
+      @if (auth.isAuthenticated) {
+        <span class="shell-user">{{ auth.currentUser?.name }}</span>
+        <button class="shell-logout" (click)="logout()">Salir</button>
+      } @else {
+        <a routerLink="/login" class="shell-login-link">Iniciar Sesion</a>
+      }
     </div>
   </header>
 

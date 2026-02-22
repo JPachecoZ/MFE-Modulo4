@@ -71,6 +71,42 @@
   color: #fff;
 }
 
+.shell-user {
+  color: #ccc;
+  font-size: 0.85rem;
+}
+
+.shell-logout {
+  padding: 4px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 6px;
+  background: transparent;
+  color: #ccc;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.shell-logout:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.shell-login-link {
+  color: #ccc;
+  text-decoration: none;
+  font-size: 0.85rem;
+  padding: 4px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 6px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.shell-login-link:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
 .shell-content {
   flex: 1;
   padding: var(--spacing-lg);

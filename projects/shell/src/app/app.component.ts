@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
 import { getEventBus } from './shared/event-bus';
+import { AuthService } from './auth/auth.service';
 
 @Component({
   selector: 'app-root',
@@ -9,12 +10,22 @@ import { getEventBus } from './shared/event-bus';
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'
 })
-export class AppComponent {
+export class AppComponent implements OnInit {
   title = 'shell';
   selectedFilter = 'todos';
+
+  constructor(public auth: AuthService) {}
+
+  ngOnInit(): void {
+    this.auth.tryRestoreSession();
+  }
 
   onFilterChange(value: string): void {
     this.selectedFilter = value;
     getEventBus().emit('fleet:filter-change', { status: value });
+  }
+
+  logout(): void {
+    this.auth.logout();
   }
 }
