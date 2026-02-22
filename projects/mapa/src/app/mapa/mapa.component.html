@@ -1,5 +1,10 @@
 <div class="mapa-container">
-  <h2 class="mapa-title">Mapa de Unidades — Lima</h2>
+  <div class="mapa-header">
+    <h2 class="mapa-title">Mapa de Unidades — Lima</h2>
+    @if (roleBadge) {
+      <span class="mapa-role-badge">{{ roleBadge }}</span>
+    }
+  </div>
 
   <div class="mapa-grid">
     @for (unit of filteredUnits; track unit.id) {

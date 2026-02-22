@@ -5,10 +5,26 @@
   margin: 0 auto;
 }
 
+.mapa-header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md, 16px);
+  margin-bottom: var(--spacing-lg, 24px);
+}
+
 .mapa-title {
   font-size: 1.5rem;
   color: var(--color-text, #1a1a2e);
-  margin-bottom: var(--spacing-lg, 24px);
+  margin: 0;
+}
+
+.mapa-role-badge {
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: var(--color-primary, #DD0031);
+  color: #fff;
 }
 
 .mapa-grid {

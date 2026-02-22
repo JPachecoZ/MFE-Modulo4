@@ -1,5 +1,6 @@
 import { Component, NgZone, OnInit, OnDestroy } from '@angular/core';
 import { getEventBus } from '../shared/event-bus';
+import { AuthStateService } from '../shared/auth-state.service';
 
 interface TaxiUnit {
   id: number;
@@ -37,7 +38,10 @@ export class MapaComponent implements OnInit, OnDestroy {
     });
   };
 
-  constructor(private zone: NgZone) {}
+  constructor(
+    private zone: NgZone,
+    public authState: AuthStateService,
+  ) {}
 
   ngOnInit(): void {
     getEventBus().on('fleet:filter-change', this.onFilterChange);
@@ -52,6 +56,12 @@ export class MapaComponent implements OnInit, OnDestroy {
       return this.units;
     }
     return this.units.filter(u => u.status === this.filterStatus);
+  }
+
+  get roleBadge(): string {
+    const user = this.authState.currentUser;
+    if (!user) return '';
+    return user.role === 'admin' ? 'Admin' : 'Conductor';
   }
 
   getStatusLabel(status: string): string {
